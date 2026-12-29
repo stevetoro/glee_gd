@@ -13,7 +13,8 @@ License, Version 2.0:
 - src/egd_primitives.erl
 - src/egd_render.erl
 
-src/egd_png.erl was modified to use erlang:crc32/1 instead of zlib:crc32/2.
+src/egd_png.erl was modified to use erlang:crc32/1 instead of zlib:crc32/2,
+and to drop the unused zlib port that remained after that change.
 
 --------------------------------------------------------------------------------
 MIT License

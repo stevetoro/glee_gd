@@ -14,7 +14,8 @@ and retain their original copyright notices:
 - src/egd_primitives.erl
 - src/egd_render.erl
 
-src/egd_png.erl was modified to use erlang:crc32/1 instead of zlib:crc32/2.
+src/egd_png.erl was modified to use erlang:crc32/1 instead of zlib:crc32/2,
+and to drop the unused zlib port that remained after that change.
 
 The Gleam bindings in src/glee_gd.gleam and src/glee_gd/ are licensed
 under the MIT License. See LICENSE for the full license texts.
