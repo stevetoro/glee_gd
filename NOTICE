@@ -1,0 +1,20 @@
+glee_gd
+Copyright 2024 Steve Toro
+
+This product includes software developed by Ericsson AB as part of
+erlang/egd (https://github.com/erlang/egd).
+
+The following files are licensed under the Apache License, Version 2.0,
+and retain their original copyright notices:
+
+- src/egd.erl
+- src/egd.hrl
+- src/egd_font.erl
+- src/egd_png.erl
+- src/egd_primitives.erl
+- src/egd_render.erl
+
+src/egd_png.erl was modified to use erlang:crc32/1 instead of zlib:crc32/2.
+
+The Gleam bindings in src/glee_gd.gleam and src/glee_gd/ are licensed
+under the MIT License. See LICENSE for the full license texts.

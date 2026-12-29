@@ -6,7 +6,7 @@ target = "erlang"
 # your project to the Hex package manager.
 #
 description = "Gleam bindings for erlang/egd."
-licences = ["MIT"]
+licences = ["MIT", "Apache-2.0"]
 repository = { type = "github", user = "stevetoro", repo = "glee_gd" }
 # links = [{ title = "Website", href = "" }]
 #

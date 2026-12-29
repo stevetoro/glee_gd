@@ -27,6 +27,11 @@ pub fn main() {
 
 Further documentation can be found at <https://hexdocs.pm/glee_gd>.
 
+## License
+
+The Gleam bindings are MIT licensed. The vendored erlang/egd sources are
+Apache-2.0 licensed. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
 ## Development
 
 ```sh

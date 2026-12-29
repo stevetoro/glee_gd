@@ -17,6 +17,7 @@
 %%
 %% %CopyrightEnd%
 
+%% Modified by glee_gd: use erlang:crc32/1 instead of zlib:crc32/2.
 
 %% This code was originally written by Dan Gudmundsson for png-handling in
 %% wings3d (e3d__png).
