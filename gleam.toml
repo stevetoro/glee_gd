@@ -1,6 +1,7 @@
 name = "glee_gd"
 version = "2.0.0"
 target = "erlang"
+gleam = ">= 1.14.0"
 
 # Fill out these fields if you intend to generate HTML documentation or publish
 # your project to the Hex package manager.
@@ -14,8 +15,8 @@ repository = { type = "github", user = "stevetoro", repo = "glee_gd" }
 # https://gleam.run/writing-gleam/gleam-toml/.
 
 [dependencies]
-gleam_stdlib = ">= 0.40.0 and < 1.0.0"
+gleam_stdlib = ">= 1.3.2 and < 2.0.0"
 
 [dev-dependencies]
-gleeunit = ">= 1.0.0 and < 2.0.0"
-simplifile = ">= 2.1.0 and < 3.0.0"
+gleeunit = ">= 1.11.0 and < 2.0.0"
+simplifile = ">= 2.7.0 and < 3.0.0"
