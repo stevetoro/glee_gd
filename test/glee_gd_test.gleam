@@ -8,28 +8,122 @@ pub fn main() {
   gleeunit.main()
 }
 
+pub fn color_test() {
+  egd.color(#(0, 127, 255))
+  |> should.equal(#(0.0, 127.0 /. 255.0, 1.0, 1.0))
+}
+
+pub fn render_blank_png_test() {
+  let image = egd.create(20, 20)
+  let png = egd.render(image)
+  egd.destroy(image)
+
+  png |> should_be_png
+}
+
 pub fn render_ellipse_test() {
   let color = egd.color(#(109, 74, 126))
-  egd.create(500, 500)
-  |> egd.filled_ellipse(#(100, 400), #(400, 100), color)
+  let image =
+    egd.create(500, 500)
+    |> egd.filled_ellipse(#(100, 400), #(400, 100), color)
+
+  image
   |> egd.render
   |> should_be_fixture("elixir-ellipse")
+
+  egd.destroy(image)
 }
 
 pub fn render_rectangle_test() {
   let color = egd.color(#(0, 172, 216))
-  egd.create(500, 500)
-  |> egd.filled_rectangle(#(100, 400), #(400, 100), color)
+  let image =
+    egd.create(500, 500)
+    |> egd.filled_rectangle(#(100, 400), #(400, 100), color)
+
+  image
   |> egd.render
   |> should_be_fixture("go-rectangle")
+
+  egd.destroy(image)
 }
 
 pub fn render_triangle_test() {
   let color = egd.color(#(255, 175, 243))
-  egd.create(500, 500)
-  |> egd.filled_triangle(#(250, 125), #(100, 375), #(400, 375), color)
+  let image =
+    egd.create(500, 500)
+    |> egd.filled_triangle(#(250, 125), #(100, 375), #(400, 375), color)
+
+  image
   |> egd.render
   |> should_be_fixture("gleam-triangle")
+
+  egd.destroy(image)
+}
+
+pub fn line_test() {
+  let color = egd.color(#(0, 0, 0))
+  let image =
+    egd.create(20, 20)
+    |> egd.line(#(0, 0), #(19, 19), color)
+
+  image |> should_draw_png
+}
+
+pub fn rectangle_test() {
+  let color = egd.color(#(0, 0, 0))
+  let image =
+    egd.create(20, 20)
+    |> egd.rectangle(#(2, 2), #(17, 17), color)
+
+  image |> should_draw_png
+}
+
+pub fn polygon_test() {
+  let color = egd.color(#(0, 0, 0))
+  let image =
+    egd.create(20, 20)
+    |> egd.polygon([#(2, 2), #(17, 2), #(10, 17)], color)
+
+  image |> should_draw_png
+}
+
+pub fn arc_test() {
+  let color = egd.color(#(0, 0, 0))
+  let image =
+    egd.create(20, 20)
+    |> egd.arc(#(2, 10), #(17, 10), color)
+
+  image |> should_draw_png
+}
+
+pub fn arcd_test() {
+  let color = egd.color(#(0, 0, 0))
+  let image =
+    egd.create(20, 20)
+    |> egd.arcd(#(2, 10), #(17, 10), 8, color)
+
+  image |> should_draw_png
+}
+
+fn should_draw_png(image) {
+  let png = egd.render(image)
+  egd.destroy(image)
+
+  png |> should_be_png
+  png |> should.not_equal(blank_png())
+}
+
+fn blank_png() -> String {
+  let image = egd.create(20, 20)
+  let png = egd.render(image)
+  egd.destroy(image)
+  png
+}
+
+fn should_be_png(binary: String) {
+  bit_array.from_string(binary)
+  |> bit_array.slice(at: 0, take: 8)
+  |> should.equal(Ok(<<137, 80, 78, 71, 13, 10, 26, 10>>))
 }
 
 fn should_be_fixture(binary: String, file: String) {
