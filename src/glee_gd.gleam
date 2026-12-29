@@ -37,7 +37,7 @@ pub fn create(width: Int, height: Int) {
 /// Stop the image process and free its resources.
 ///
 /// Do not use the image after calling this function.
-pub fn destroy(image: Image) {
+pub fn destroy(image: Image) -> Nil {
   egd.destroy(image)
 }
 

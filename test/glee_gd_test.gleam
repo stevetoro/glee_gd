@@ -1,5 +1,6 @@
 import gleam/bit_array
 import glee_gd as egd
+import glee_gd/egd as raw
 import gleeunit
 import gleeunit/should
 import simplifile
@@ -11,6 +12,23 @@ pub fn main() {
 pub fn color_test() {
   egd.color(#(0, 127, 255))
   |> should.equal(#(0.0, 127.0 /. 255.0, 1.0, 1.0))
+}
+
+pub fn destroy_returns_nil_test() {
+  let image = egd.create(4, 4)
+  egd.destroy(image)
+  |> should.equal(Nil)
+}
+
+pub fn raw_ffi_returns_nil_test() {
+  let image = raw.create(4, 4)
+  let color = raw.color(#(0, 0, 0))
+
+  raw.line(image, #(0, 0), #(3, 3), color)
+  |> should.equal(Nil)
+
+  raw.destroy(image)
+  |> should.equal(Nil)
 }
 
 pub fn render_blank_png_test() {

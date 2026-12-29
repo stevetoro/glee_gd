@@ -21,13 +21,26 @@ pub type RGB =
 pub type Point =
   #(Int, Int)
 
+/// The Erlang atom `ok` returned by EGD casts.
+type Ok
+
 /// Draw an arc from `p1` to `p2`.
+pub fn arc(image: Image, p1: Point, p2: Point, color: Color) -> Nil {
+  let _ = arc_ffi(image, p1, p2, color)
+  Nil
+}
+
 @external(erlang, "egd", "arc")
-pub fn arc(image: Image, p1: Point, p2: Point, color: Color) -> Nil
+fn arc_ffi(image: Image, p1: Point, p2: Point, color: Color) -> Ok
 
 /// Draw an arc from `p1` to `p2` with curvature `d`.
+pub fn arcd(image: Image, p1: Point, p2: Point, d: Int, color: Color) -> Nil {
+  let _ = arcd_ffi(image, p1, p2, d, color)
+  Nil
+}
+
 @external(erlang, "egd", "arc")
-pub fn arcd(image: Image, p1: Point, p2: Point, d: Int, color: Color) -> Nil
+fn arcd_ffi(image: Image, p1: Point, p2: Point, d: Int, color: Color) -> Ok
 
 /// Convert an RGB triple to an EGD color.
 @external(erlang, "egd", "color")
@@ -38,42 +51,93 @@ pub fn color(color: RGB) -> Color
 pub fn create(width: Int, height: Int) -> Image
 
 /// Stop the image process.
+pub fn destroy(image: Image) -> Nil {
+  let _ = destroy_ffi(image)
+  Nil
+}
+
 @external(erlang, "egd", "destroy")
-pub fn destroy(image: Image) -> Nil
+fn destroy_ffi(image: Image) -> Ok
 
 /// Draw a filled ellipse inside the box from `p1` to `p2`.
+pub fn filled_ellipse(image: Image, p1: Point, p2: Point, color: Color) -> Nil {
+  let _ = filled_ellipse_ffi(image, p1, p2, color)
+  Nil
+}
+
 @external(erlang, "egd", "filledEllipse")
-pub fn filled_ellipse(image: Image, p1: Point, p2: Point, color: Color) -> Nil
+fn filled_ellipse_ffi(image: Image, p1: Point, p2: Point, color: Color) -> Ok
 
 /// Draw a filled rectangle from `p1` to `p2`.
+pub fn filled_rectangle(
+  image: Image,
+  p1: Point,
+  p2: Point,
+  color: Color,
+) -> Nil {
+  let _ = filled_rectangle_ffi(image, p1, p2, color)
+  Nil
+}
+
 @external(erlang, "egd", "filledRectangle")
-pub fn filled_rectangle(image: Image, p1: Point, p2: Point, color: Color) -> Nil
+fn filled_rectangle_ffi(image: Image, p1: Point, p2: Point, color: Color) -> Ok
 
 /// Draw a filled triangle through `p1`, `p2`, and `p3`.
-@external(erlang, "egd", "filledTriangle")
 pub fn filled_triangle(
   image: Image,
   p1: Point,
   p2: Point,
   p3: Point,
   color: Color,
-) -> Nil
+) -> Nil {
+  let _ = filled_triangle_ffi(image, p1, p2, p3, color)
+  Nil
+}
+
+@external(erlang, "egd", "filledTriangle")
+fn filled_triangle_ffi(
+  image: Image,
+  p1: Point,
+  p2: Point,
+  p3: Point,
+  color: Color,
+) -> Ok
 
 /// Print debug information about the image to standard output.
+pub fn information(image: Image) -> Nil {
+  let _ = information_ffi(image)
+  Nil
+}
+
 @external(erlang, "egd", "information")
-pub fn information(image: Image) -> Nil
+fn information_ffi(image: Image) -> Ok
 
 /// Draw a line from `p1` to `p2`.
+pub fn line(image: Image, p1: Point, p2: Point, color: Color) -> Nil {
+  let _ = line_ffi(image, p1, p2, color)
+  Nil
+}
+
 @external(erlang, "egd", "line")
-pub fn line(image: Image, p1: Point, p2: Point, color: Color) -> Nil
+fn line_ffi(image: Image, p1: Point, p2: Point, color: Color) -> Ok
 
 /// Draw a filled polygon through `points`.
+pub fn polygon(image: Image, points: List(Point), color: Color) -> Nil {
+  let _ = polygon_ffi(image, points, color)
+  Nil
+}
+
 @external(erlang, "egd", "polygon")
-pub fn polygon(image: Image, points: List(Point), color: Color) -> Nil
+fn polygon_ffi(image: Image, points: List(Point), color: Color) -> Ok
 
 /// Draw a rectangle outline from `p1` to `p2`.
+pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) -> Nil {
+  let _ = rectangle_ffi(image, p1, p2, color)
+  Nil
+}
+
 @external(erlang, "egd", "rectangle")
-pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) -> Nil
+fn rectangle_ffi(image: Image, p1: Point, p2: Point, color: Color) -> Ok
 
 /// Render the image to PNG bytes.
 @external(erlang, "egd", "render")
