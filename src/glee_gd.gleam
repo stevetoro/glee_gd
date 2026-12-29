@@ -1,37 +1,59 @@
+//// Gleam bindings for the Erlang Graphical Drawer.
+////
+//// Each image is an Erlang process. Create an image, draw on it, render it to
+//// PNG bytes, then destroy it. Drawing functions return the same image so they
+//// can be piped.
+
 import glee_gd/egd.{type Color, type Image, type Point, type RGB}
 
+/// Draw an arc from `p1` to `p2`.
+///
+/// The radius is taken from the bounding box of the two points.
 pub fn arc(image: Image, p1: Point, p2: Point, color: Color) {
   egd.arc(image, p1, p2, color)
   image
 }
 
+/// Draw an arc from `p1` to `p2` with curvature `d`.
 pub fn arcd(image: Image, p1: Point, p2: Point, d: Int, color: Color) {
   egd.arcd(image, p1, p2, d, color)
   image
 }
 
+/// Convert an RGB triple to the color value used by drawing functions.
+///
+/// Each channel is an integer, typically `0` to `255`.
 pub fn color(color: RGB) {
   egd.color(color)
 }
 
+/// Create an image of `width` by `height` pixels.
+///
+/// The image starts as a blank white canvas. Call `destroy` when finished.
 pub fn create(width: Int, height: Int) {
   egd.create(width, height)
 }
 
+/// Stop the image process and free its resources.
+///
+/// Do not use the image after calling this function.
 pub fn destroy(image: Image) {
   egd.destroy(image)
 }
 
+/// Draw a filled ellipse inside the box from `p1` to `p2`.
 pub fn filled_ellipse(image: Image, p1: Point, p2: Point, color: Color) {
   egd.filled_ellipse(image, p1, p2, color)
   image
 }
 
+/// Draw a filled rectangle from `p1` to `p2`.
 pub fn filled_rectangle(image: Image, p1: Point, p2: Point, color: Color) {
   egd.filled_rectangle(image, p1, p2, color)
   image
 }
 
+/// Draw a filled triangle through `p1`, `p2`, and `p3`.
 pub fn filled_triangle(
   image: Image,
   p1: Point,
@@ -43,26 +65,34 @@ pub fn filled_triangle(
   image
 }
 
+/// Print debug information about the image to standard output.
 pub fn information(image: Image) {
   egd.information(image)
   image
 }
 
+/// Draw a line from `p1` to `p2`.
 pub fn line(image: Image, p1: Point, p2: Point, color: Color) {
   egd.line(image, p1, p2, color)
   image
 }
 
+/// Draw a filled polygon through `points`.
 pub fn polygon(image: Image, points: List(Point), color: Color) {
   egd.polygon(image, points, color)
   image
 }
 
+/// Draw a rectangle outline from `p1` to `p2`.
 pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) {
   egd.rectangle(image, p1, p2, color)
   image
 }
 
+/// Render the image to PNG bytes.
+///
+/// The result is a binary, not UTF-8 text. Write it to a file or send it as
+/// binary data.
 pub fn render(image: Image) -> String {
   egd.render(image)
 }
