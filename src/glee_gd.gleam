@@ -4,7 +4,24 @@
 //// PNG bytes, then destroy it. Drawing functions return the same image so they
 //// can be piped.
 
-import glee_gd/egd.{type Color, type Image, type Point, type RGB}
+import glee_gd/egd
+
+/// An EGD image. The process handle is private.
+pub opaque type Image {
+  Image(egd.Image)
+}
+
+/// An RGBA color with channels in the range `0.0` to `1.0`.
+pub type Color =
+  egd.Color
+
+/// An RGB color with integer channels, typically `0` to `255`.
+pub type RGB =
+  egd.RGB
+
+/// A pixel coordinate.
+pub type Point =
+  egd.Point
 
 /// Why `create` or `render` could not complete.
 pub type Error {
@@ -18,13 +35,15 @@ pub type Error {
 ///
 /// The radius is taken from the bounding box of the two points.
 pub fn arc(image: Image, p1: Point, p2: Point, color: Color) {
-  egd.arc(image, p1, p2, color)
+  let Image(raw) = image
+  egd.arc(raw, p1, p2, color)
   image
 }
 
 /// Draw an arc from `p1` to `p2` with curvature `d`.
 pub fn arcd(image: Image, p1: Point, p2: Point, d: Int, color: Color) {
-  egd.arcd(image, p1, p2, d, color)
+  let Image(raw) = image
+  egd.arcd(raw, p1, p2, d, color)
   image
 }
 
@@ -41,7 +60,7 @@ pub fn color(color: RGB) {
 /// Returns `Error(InvalidSize(...))` unless both dimensions are greater than zero.
 pub fn create(width: Int, height: Int) -> Result(Image, Error) {
   case width > 0 && height > 0 {
-    True -> Ok(egd.create(width, height))
+    True -> Ok(Image(egd.create(width, height)))
     False -> Error(InvalidSize(width:, height:))
   }
 }
@@ -50,18 +69,21 @@ pub fn create(width: Int, height: Int) -> Result(Image, Error) {
 ///
 /// Do not use the image after calling this function.
 pub fn destroy(image: Image) -> Nil {
-  egd.destroy(image)
+  let Image(raw) = image
+  egd.destroy(raw)
 }
 
 /// Draw a filled ellipse inside the box from `p1` to `p2`.
 pub fn filled_ellipse(image: Image, p1: Point, p2: Point, color: Color) {
-  egd.filled_ellipse(image, p1, p2, color)
+  let Image(raw) = image
+  egd.filled_ellipse(raw, p1, p2, color)
   image
 }
 
 /// Draw a filled rectangle from `p1` to `p2`.
 pub fn filled_rectangle(image: Image, p1: Point, p2: Point, color: Color) {
-  egd.filled_rectangle(image, p1, p2, color)
+  let Image(raw) = image
+  egd.filled_rectangle(raw, p1, p2, color)
   image
 }
 
@@ -73,31 +95,36 @@ pub fn filled_triangle(
   p3: Point,
   color: Color,
 ) {
-  egd.filled_triangle(image, p1, p2, p3, color)
+  let Image(raw) = image
+  egd.filled_triangle(raw, p1, p2, p3, color)
   image
 }
 
 /// Print debug information about the image to standard output.
 pub fn information(image: Image) {
-  egd.information(image)
+  let Image(raw) = image
+  egd.information(raw)
   image
 }
 
 /// Draw a line from `p1` to `p2`.
 pub fn line(image: Image, p1: Point, p2: Point, color: Color) {
-  egd.line(image, p1, p2, color)
+  let Image(raw) = image
+  egd.line(raw, p1, p2, color)
   image
 }
 
 /// Draw a filled polygon through `points`.
 pub fn polygon(image: Image, points: List(Point), color: Color) {
-  egd.polygon(image, points, color)
+  let Image(raw) = image
+  egd.polygon(raw, points, color)
   image
 }
 
 /// Draw a rectangle outline from `p1` to `p2`.
 pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) {
-  egd.rectangle(image, p1, p2, color)
+  let Image(raw) = image
+  egd.rectangle(raw, p1, p2, color)
   image
 }
 
@@ -106,8 +133,9 @@ pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) {
 /// The result is a binary, not UTF-8 text. Write it to a file or send it as
 /// binary data. Returns `Error(Destroyed)` if the image process is gone.
 pub fn render(image: Image) -> Result(BitArray, Error) {
-  render_ffi(image)
+  let Image(raw) = image
+  render_ffi(raw)
 }
 
 @external(erlang, "glee_gd_ffi", "render")
-fn render_ffi(image: Image) -> Result(BitArray, Error)
+fn render_ffi(image: egd.Image) -> Result(BitArray, Error)
