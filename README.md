@@ -13,8 +13,9 @@ import glee_gd as egd
 
 pub fn main() {
   let color = egd.color(#(109, 74, 126))
+  let assert Ok(image) = egd.create(500, 500)
   let image =
-    egd.create(500, 500)
+    image
     |> egd.filled_ellipse(#(100, 400), #(400, 100), color)
 
   // Render the image to get a binary that can be written to a file.

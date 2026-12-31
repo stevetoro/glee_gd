@@ -6,6 +6,12 @@
 
 import glee_gd/egd.{type Color, type Image, type Point, type RGB}
 
+/// Why `create` or `render` could not complete.
+pub type Error {
+  /// Width and height must both be greater than zero.
+  InvalidSize(width: Int, height: Int)
+}
+
 /// Draw an arc from `p1` to `p2`.
 ///
 /// The radius is taken from the bounding box of the two points.
@@ -30,8 +36,12 @@ pub fn color(color: RGB) {
 /// Create an image of `width` by `height` pixels.
 ///
 /// The image starts as a blank white canvas. Call `destroy` when finished.
-pub fn create(width: Int, height: Int) {
-  egd.create(width, height)
+/// Returns `Error(InvalidSize(...))` unless both dimensions are greater than zero.
+pub fn create(width: Int, height: Int) -> Result(Image, Error) {
+  case width > 0 && height > 0 {
+    True -> Ok(egd.create(width, height))
+    False -> Error(InvalidSize(width:, height:))
+  }
 }
 
 /// Stop the image process and free its resources.
