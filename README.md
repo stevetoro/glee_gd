@@ -19,7 +19,7 @@ pub fn main() {
     |> egd.filled_ellipse(#(100, 400), #(400, 100), color)
 
   // Render the image to get a binary that can be written to a file.
-  let binary = image |> egd.render
+  let assert Ok(binary) = image |> egd.render
 
   // Destroy the image when you're done using it.
   image |> egd.destroy

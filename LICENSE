@@ -1,7 +1,7 @@
 glee_gd is distributed under two licenses.
 
-The Gleam bindings in src/glee_gd.gleam and src/glee_gd/ are licensed under
-the MIT License.
+The Gleam bindings in src/glee_gd.gleam, src/glee_gd/, and src/glee_gd_ffi.erl
+are licensed under the MIT License.
 
 The vendored Erlang Graphical Drawer sources are licensed under the Apache
 License, Version 2.0:

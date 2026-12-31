@@ -10,6 +10,8 @@ import glee_gd/egd.{type Color, type Image, type Point, type RGB}
 pub type Error {
   /// Width and height must both be greater than zero.
   InvalidSize(width: Int, height: Int)
+  /// The image process is no longer running.
+  Destroyed
 }
 
 /// Draw an arc from `p1` to `p2`.
@@ -102,7 +104,10 @@ pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) {
 /// Render the image to PNG bytes.
 ///
 /// The result is a binary, not UTF-8 text. Write it to a file or send it as
-/// binary data.
-pub fn render(image: Image) -> BitArray {
-  egd.render(image)
+/// binary data. Returns `Error(Destroyed)` if the image process is gone.
+pub fn render(image: Image) -> Result(BitArray, Error) {
+  render_ffi(image)
 }
+
+@external(erlang, "glee_gd_ffi", "render")
+fn render_ffi(image: Image) -> Result(BitArray, Error)

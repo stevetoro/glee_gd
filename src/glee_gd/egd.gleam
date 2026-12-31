@@ -140,5 +140,7 @@ pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) -> Nil {
 fn rectangle_ffi(image: Image, p1: Point, p2: Point, color: Color) -> Ok
 
 /// Render the image to PNG bytes.
+///
+/// Prefer `glee_gd.render`, which returns `Result` if the image is gone.
 @external(erlang, "egd", "render")
 pub fn render(image: Image) -> BitArray

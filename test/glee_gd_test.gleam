@@ -44,11 +44,23 @@ pub fn create_rejects_invalid_size_test() {
 
 pub fn render_blank_png_test() {
   let image = egd.create(20, 20) |> should.be_ok
-  let png = egd.render(image)
+  let png = egd.render(image) |> should.be_ok
   egd.destroy(image)
 
   png |> should_be_png
 }
+
+pub fn render_after_destroy_test() {
+  let image = egd.create(4, 4) |> should.be_ok
+  egd.destroy(image)
+  sleep(10)
+
+  egd.render(image)
+  |> should.equal(Error(egd.Destroyed))
+}
+
+@external(erlang, "timer", "sleep")
+fn sleep(milliseconds: Int) -> Nil
 
 pub fn render_ellipse_test() {
   let color = egd.color(#(109, 74, 126))
@@ -59,6 +71,7 @@ pub fn render_ellipse_test() {
 
   image
   |> egd.render
+  |> should.be_ok
   |> should_be_fixture("elixir-ellipse")
 
   egd.destroy(image)
@@ -73,6 +86,7 @@ pub fn render_rectangle_test() {
 
   image
   |> egd.render
+  |> should.be_ok
   |> should_be_fixture("go-rectangle")
 
   egd.destroy(image)
@@ -87,6 +101,7 @@ pub fn render_triangle_test() {
 
   image
   |> egd.render
+  |> should.be_ok
   |> should_be_fixture("gleam-triangle")
 
   egd.destroy(image)
@@ -143,7 +158,7 @@ pub fn arcd_test() {
 }
 
 fn should_draw_png(image) {
-  let png = egd.render(image)
+  let png = egd.render(image) |> should.be_ok
   egd.destroy(image)
 
   png |> should_be_png
@@ -152,7 +167,7 @@ fn should_draw_png(image) {
 
 fn blank_png() -> BitArray {
   let image = egd.create(20, 20) |> should.be_ok
-  let png = egd.render(image)
+  let png = egd.render(image) |> should.be_ok
   egd.destroy(image)
   png
 }
