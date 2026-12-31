@@ -131,22 +131,22 @@ fn should_draw_png(image) {
   png |> should.not_equal(blank_png())
 }
 
-fn blank_png() -> String {
+fn blank_png() -> BitArray {
   let image = egd.create(20, 20)
   let png = egd.render(image)
   egd.destroy(image)
   png
 }
 
-fn should_be_png(binary: String) {
-  bit_array.from_string(binary)
+fn should_be_png(binary: BitArray) {
+  binary
   |> bit_array.slice(at: 0, take: 8)
   |> should.equal(Ok(<<137, 80, 78, 71, 13, 10, 26, 10>>))
 }
 
-fn should_be_fixture(binary: String, file: String) {
+fn should_be_fixture(binary: BitArray, file: String) {
   let binary_b64 =
-    bit_array.from_string(binary)
+    binary
     |> bit_array.base64_encode(False)
 
   let file_b64 =

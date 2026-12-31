@@ -93,6 +93,6 @@ pub fn rectangle(image: Image, p1: Point, p2: Point, color: Color) {
 ///
 /// The result is a binary, not UTF-8 text. Write it to a file or send it as
 /// binary data.
-pub fn render(image: Image) -> String {
+pub fn render(image: Image) -> BitArray {
   egd.render(image)
 }

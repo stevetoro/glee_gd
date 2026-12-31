@@ -141,4 +141,4 @@ fn rectangle_ffi(image: Image, p1: Point, p2: Point, color: Color) -> Ok
 
 /// Render the image to PNG bytes.
 @external(erlang, "egd", "render")
-pub fn render(image: Image) -> String
+pub fn render(image: Image) -> BitArray
